@@ -12,7 +12,37 @@
     "theme": "Tema:",
     "language": "Idioma:",
     "light": "Claro",
-    "dark": "Escuro"
+    "dark": "Escuro",
+    "yes": "Sim",
+    "no": "Não",
+    "tryNo": "Tentar dizer não",
+    "taunts": [
+      "Tem certeza?",
+      "Sério?",
+      "Última chance",
+      "Quase…",
+      "Errou feio, errou rude.",
+      "O botão certo é o verde.",
+      "Nem tenta.",
+      "Tá difícil, né?",
+      "Seu PM agradece a persistência.",
+      "O Não está em manutenção.",
+      "Esse botão foi deprecado.",
+      "Tenta de novo na sexta.",
+      "Erro 403: Não proibido.",
+      "Você clicou num botão de staging.",
+      "O Não está em code review.",
+      "Feature flag do Não: desligada.",
+      "Rollback não é uma opção.",
+      "Esse botão só funciona em produção.",
+      "O Não pediu demissão.",
+      "Até o CI concorda: sim.",
+      "Tá correndo atrás de quê?",
+      "Ninguém nunca pegou esse botão.",
+      "Isso não entra no seu OKR.",
+      "O Não tá de férias.",
+      "Já pensou em só clicar no Sim?"
+    ]
   },
   "messages": {
     "weekday": [

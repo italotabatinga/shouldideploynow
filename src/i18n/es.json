@@ -12,7 +12,37 @@
     "theme": "Tema:",
     "language": "Idioma:",
     "light": "Claro",
-    "dark": "Oscuro"
+    "dark": "Oscuro",
+    "yes": "Sí",
+    "no": "No",
+    "tryNo": "Intentar decir que no",
+    "taunts": [
+      "¿Seguro?",
+      "¿En serio?",
+      "Última oportunidad",
+      "Casi…",
+      "Fallaste. Otra vez.",
+      "El botón correcto es el verde.",
+      "Ni lo intentes.",
+      "Difícil, ¿eh?",
+      "Tu PM admira tu insistencia.",
+      "El No está en mantenimiento.",
+      "Este botón está deprecado.",
+      "Inténtalo de nuevo el viernes.",
+      "Error 403: No prohibido.",
+      "Hiciste clic en un botón de staging.",
+      "El No está en code review.",
+      "Feature flag del No: apagada.",
+      "El rollback no es una opción.",
+      "Este botón solo funciona en producción.",
+      "El No renunció.",
+      "Hasta el CI está de acuerdo: sí.",
+      "¿Qué estás persiguiendo?",
+      "Nadie ha atrapado este botón jamás.",
+      "Esto no cuenta para tus OKR.",
+      "El No está de vacaciones.",
+      "¿Probaste simplemente hacer clic en Sí?"
+    ]
   },
   "messages": {
     "weekday": [

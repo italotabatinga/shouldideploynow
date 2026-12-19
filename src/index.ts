@@ -39,20 +39,21 @@ export default {
     const apiLang: Lang = resolveLang(url.searchParams.get("lang")) ?? "en";
 
     switch (url.pathname) {
-      case "/": {
+      case "/":
+      case "/no": {
         const accepted = request.headers.get("accept-language")?.split(",").map((l) => resolveLang(l.split(";")[0]));
         const lang = resolveLang(url.searchParams.get("lang")) ?? accepted?.find(Boolean) ?? "en";
         const cfTz = (request as { cf?: { timezone?: string } }).cf?.timezone;
         const result = evaluate(url, cfTz && isValidTimeZone(cfTz) ? cfTz : "UTC");
         if (typeof result === "string") return new Response(result, { status: 400 });
-        if (isTerminal(request)) {
+        if (url.pathname === "/" && isTerminal(request)) {
           const { ui, messages } = locales[lang];
           const message = pick(messages[result.context]);
           return new Response(renderTerminal({ answer: ui.answer, message, title: ui.title, timezone: result.timezone }), {
             headers: { "content-type": "text/plain; charset=utf-8" },
           });
         }
-        return new Response(renderPage({ lang, context: result.context, timezone: result.timezone }), {
+        return new Response(renderPage({ lang, context: result.context, timezone: result.timezone, mode: url.pathname === "/no" ? "no" : "home" }), {
           headers: { "content-type": "text/html; charset=utf-8" },
         });
       }

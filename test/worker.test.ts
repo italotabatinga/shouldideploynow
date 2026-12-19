@@ -129,6 +129,14 @@ describe("/", () => {
     expect(browser.headers.get("content-type")).toContain("text/html");
   });
 
+  it("serves the say-no game at /no, linked from the home footer, even to curl", async () => {
+    const home = await (await get("/?lang=pt&tz=UTC")).text();
+    expect(home).toContain('<a href="/no?tz=UTC&amp;lang=pt">Tentar dizer não</a>');
+    const game = await get("/no?lang=pt", { "user-agent": "curl/8.5.0" });
+    expect(game.headers.get("content-type")).toContain("text/html");
+    expect(await game.text()).toContain('<button id="no" type="button"><span>Não</span></button>');
+  });
+
   it("uses Accept-Language when there is no lang param", async () => {
     const html = await (await get("/", { "accept-language": "fr-FR,pt-BR;q=0.8" })).text();
     expect(html).toContain('<html lang="pt">');

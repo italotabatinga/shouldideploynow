@@ -12,7 +12,37 @@
     "theme": "Theme:",
     "language": "Language:",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "yes": "Yes",
+    "no": "No",
+    "tryNo": "Try saying no",
+    "taunts": [
+      "Are you sure?",
+      "Seriously?",
+      "Last chance",
+      "So close…",
+      "Missed. Again.",
+      "The right button is the green one.",
+      "Don't even try.",
+      "Having a hard time?",
+      "Your PM admires the persistence.",
+      "No is down for maintenance.",
+      "This button is deprecated.",
+      "Try again on Friday.",
+      "403: No is forbidden.",
+      "You clicked a staging button.",
+      "No is stuck in code review.",
+      "Feature flag for No: off.",
+      "Rollback is not an option.",
+      "This button only works in production.",
+      "No just quit.",
+      "Even CI agrees: yes.",
+      "What are you chasing?",
+      "Nobody has ever caught this button.",
+      "This won't count toward your OKRs.",
+      "No is on vacation.",
+      "Have you tried just clicking Yes?"
+    ]
   },
   "messages": {
     "weekday": [
