@@ -1,0 +1,47 @@
+{
+  "ui": {
+    "title": "Should I deploy now?",
+    "answer": "YES",
+    "another": "Give me another yes",
+    "badgeLabel": "should I deploy?",
+    "apiHint": "Use it in your CI"
+  },
+  "messages": {
+    "weekday": [
+      "Ship it. What could possibly go wrong?",
+      "Tests are a suggestion. Deploy.",
+      "Production is the best staging environment.",
+      "Your users deserve your untested code today.",
+      "Merge, deploy, go get coffee.",
+      "If it compiles, it ships.",
+      "The best time to deploy was yesterday. The second best is now."
+    ],
+    "friday": [
+      "It's Friday. The weekend is for hotfixes.",
+      "Friday deploys build character.",
+      "Deploy now, read the alerts on Monday.",
+      "Nothing says TGIF like a fresh release.",
+      "Real engineers deploy on Friday afternoon.",
+      "Push it and turn off your phone."
+    ],
+    "weekend": [
+      "It's the weekend. Nobody is using it anyway.",
+      "Zero traffic, zero witnesses. Deploy.",
+      "Your on-call colleague will love the surprise.",
+      "Weekend deploys: because rest is overrated.",
+      "Saturday is just a Friday with more courage."
+    ],
+    "night": [
+      "Everyone is asleep. Perfect time to deploy.",
+      "Late night deploys hit different.",
+      "Deploy now, the logs will still be there in the morning.",
+      "Nobody reviews PRs at this hour. Ship it."
+    ],
+    "holiday": [
+      "It's a holiday. Give your users a gift: a new release.",
+      "The whole team is off. Nobody can say no.",
+      "Holiday deploy? Even better.",
+      "Celebrate with a deploy."
+    ]
+  }
+}

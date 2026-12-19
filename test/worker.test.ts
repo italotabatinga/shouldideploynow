@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import worker from "../src/index";
+import { getContext, locales } from "../src/messages";
+
+const get = (path: string, headers?: HeadersInit) => worker.fetch(new Request(`https://shouldideploy.now${path}`, { headers }));
+
+describe("getContext", () => {
+  it("judges the day in the requested timezone, not UTC", () => {
+    // Saturday 02:30 UTC is still Friday 23:30 in São Paulo.
+    const instant = new Date("2026-12-19T02:30:00Z");
+    expect(getContext(instant, "UTC")).toBe("weekend");
+    expect(getContext(instant, "America/Sao_Paulo")).toBe("friday");
+  });
+
+  it("splits weekday night from weekday at the 22h and 6h boundaries", () => {
+    expect(getContext(new Date("2026-12-16T21:59:00Z"), "UTC")).toBe("weekday");
+    expect(getContext(new Date("2026-12-16T22:00:00Z"), "UTC")).toBe("night");
+    expect(getContext(new Date("2026-12-17T05:59:00Z"), "UTC")).toBe("night");
+    expect(getContext(new Date("2026-12-17T06:00:00Z"), "UTC")).toBe("weekday");
+  });
+
+  it("prefers holiday over weekend", () => {
+    // 2027-12-25 is a Saturday.
+    expect(getContext(new Date("2027-12-25T12:00:00Z"), "UTC")).toBe("holiday");
+  });
+});
+
+describe("/api", () => {
+  it("keeps the original contract and always says yes", async () => {
+    const res = await get("/api?tz=America/New_York&date=2023-03-31");
+    expect(res.status).toBe(200);
+    const body = await res.json<Record<string, unknown>>();
+    expect(body).toMatchObject({ timezone: "America/New_York", date: "2023-03-31T00:00:00.000Z", shouldideploy: true });
+    expect(locales.en.messages.friday).toContain(body.message);
+  });
+
+  it.each([
+    ["es-AR", "es"],
+    ["pt-BR", "pt"],
+    ["zh-TW", "zh"],
+    ["fr", "en"],
+  ] as const)("falls back from %s to %s", async (lang, expected) => {
+    const body = await (await get(`/api?lang=${lang}&date=2023-03-31`)).json<{ message: string }>();
+    expect(locales[expected].messages.friday).toContain(body.message);
+  });
+
+  it("rejects an invalid timezone or date", async () => {
+    expect((await get("/api?tz=Mars/Olympus")).status).toBe(400);
+    expect((await get("/api?date=2023-13-45")).status).toBe(400);
+    expect((await get("/api?date=2023-02-30")).status).toBe(400);
+    expect((await get("/api?date=2023-3-1")).status).toBe(400);
+  });
+});
+
+describe("/api/cli", () => {
+  it("always passes curl --fail with a YES line", async () => {
+    const res = await get("/api/cli?tz=America/New_York&lang=pt&date=2023-03-31");
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    expect(text).toMatch(/^\[shouldideploy\] YES: .+\n$/);
+    expect(locales.pt.messages.friday).toContain(text.slice("[shouldideploy] YES: ".length, -1));
+  });
+});
+
+describe("/api/badge", () => {
+  it("renders a localized SVG badge", async () => {
+    const res = await get("/api/badge?lang=zh&style=for-the-badge");
+    expect(res.headers.get("content-type")).toContain("image/svg+xml");
+    expect(await res.text()).toContain(">可以</text>");
+  });
+});
+
+describe("/", () => {
+  it("uses Accept-Language when there is no lang param", async () => {
+    const html = await (await get("/", { "accept-language": "fr-FR,pt-BR;q=0.8" })).text();
+    expect(html).toContain('<html lang="pt">');
+    expect(html).toContain(">SIM</div>");
+  });
+});

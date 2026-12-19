@@ -1,0 +1,47 @@
+{
+  "ui": {
+    "title": "¿Debo hacer deploy ahora?",
+    "answer": "SÍ",
+    "another": "Dame otro sí",
+    "badgeLabel": "¿debo hacer deploy?",
+    "apiHint": "Úsalo en tu CI"
+  },
+  "messages": {
+    "weekday": [
+      "Mándalo a producción. ¿Qué podría salir mal?",
+      "Los tests son una sugerencia. Haz el deploy.",
+      "Producción es el mejor entorno de staging.",
+      "Tus usuarios merecen tu código sin testear hoy.",
+      "Merge, deploy y a por un café.",
+      "Si compila, se despliega.",
+      "El mejor momento para hacer deploy fue ayer. El segundo mejor es ahora."
+    ],
+    "friday": [
+      "Es viernes. El fin de semana es para los hotfixes.",
+      "Los deploys de viernes forjan el carácter.",
+      "Haz el deploy ahora y lee las alertas el lunes.",
+      "Nada dice viernes como una release nueva.",
+      "Los verdaderos devs hacen deploy el viernes por la tarde.",
+      "Súbelo y apaga el móvil."
+    ],
+    "weekend": [
+      "Es fin de semana. Nadie lo está usando.",
+      "Cero tráfico, cero testigos. Haz el deploy.",
+      "A tu compañero de guardia le encantará la sorpresa.",
+      "Deploy en fin de semana: descansar está sobrevalorado.",
+      "El sábado es un viernes con más valor."
+    ],
+    "night": [
+      "Todos duermen. Momento perfecto para el deploy.",
+      "Los deploys de madrugada tienen otro sabor.",
+      "Súbelo ahora, los logs seguirán ahí por la mañana.",
+      "Nadie revisa PRs a esta hora. Mándalo."
+    ],
+    "holiday": [
+      "Es feriado. Regálales a tus usuarios una release nueva.",
+      "Todo el equipo está libre. Nadie puede decir que no.",
+      "¿Deploy en feriado? Mejor aún.",
+      "Celébralo con un deploy."
+    ]
+  }
+}
