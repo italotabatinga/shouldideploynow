@@ -51,7 +51,7 @@ export function renderPage({ lang, context, timezone }: { lang: Lang; context: C
     transition: background-color .3s, color .3s; }
   main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1.25rem; }
   h1 { margin: 0; font: 300 clamp(1.1rem, 3vw, 1.9rem)/1.2 var(--mono); text-transform: uppercase; color: var(--muted); }
-  #message { margin: .4em 0 0; max-width: 18ch; font-size: clamp(2.2rem, min(7vw, 9vh), 6.5rem); font-weight: 900; line-height: 1.02;
+  #message { margin: .4em 0 0; max-width: 26ch; font-size: clamp(1.8rem, min(7vw, 9vh), 6.5rem); font-weight: 900; line-height: 1.02;
     text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
   #reload { margin-top: 2.5rem; padding: 0; border: 0; background: none; color: var(--muted); font: 300 .95rem/1 var(--mono); cursor: pointer; }
   #reload:hover { color: var(--fg); }
