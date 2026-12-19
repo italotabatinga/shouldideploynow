@@ -19,9 +19,25 @@ describe("getContext", () => {
     expect(getContext(new Date("2026-12-17T06:00:00Z"), "UTC")).toBe("weekday");
   });
 
-  it("prefers holiday over weekend", () => {
-    // 2027-12-25 is a Saturday.
-    expect(getContext(new Date("2027-12-25T12:00:00Z"), "UTC")).toBe("holiday");
+  it.each([
+    // 2027-12-25 is a Saturday: Christmas wins over the weekend.
+    ["2027-12-25T12:00:00Z", "UTC", "christmas"],
+    // Christmas Eve only counts from 16h local: 18:30 UTC is 15:30 in São Paulo.
+    ["2026-12-24T18:30:00Z", "UTC", "christmasEve"],
+    ["2026-12-24T18:30:00Z", "America/Sao_Paulo", "weekday"],
+    ["2026-12-31T15:59:00Z", "UTC", "weekday"],
+    ["2026-12-31T16:00:00Z", "UTC", "newYear"],
+    ["2027-01-01T03:00:00Z", "UTC", "newYear"],
+    // Thanksgiving is the 4th Thursday of November, not any Thursday.
+    ["2026-11-19T12:00:00Z", "UTC", "weekday"],
+    ["2026-11-26T12:00:00Z", "UTC", "thanksgiving"],
+    ["2026-11-27T12:00:00Z", "UTC", "blackFriday"],
+    ["2026-11-30T12:00:00Z", "UTC", "cyberMonday"],
+    ["2026-11-13T12:00:00Z", "UTC", "friday13th"],
+    ["2026-12-17T15:59:00Z", "UTC", "weekday"],
+    ["2026-12-17T16:00:00Z", "UTC", "thursdayAfternoon"],
+  ])("judges %s in %s as %s", (instant, tz, context) => {
+    expect(getContext(new Date(instant), tz)).toBe(context);
   });
 });
 

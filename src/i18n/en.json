@@ -45,11 +45,53 @@
       "Deploy now, the logs will still be there in the morning.",
       "Nobody reviews PRs at this hour. Ship it."
     ],
-    "holiday": [
-      "It's a holiday. Give your users a gift: a new release.",
-      "The whole team is off. Nobody can say no.",
-      "Holiday deploy? Even better.",
-      "Celebrate with a deploy."
+    "christmasEve": [
+      "Santa ships on the 24th. So can you.",
+      "Deploy now, unwrap the incidents tomorrow.",
+      "Give the on-call a present they'll never forget.",
+      "Everyone's at dinner. Nobody will notice the diff."
+    ],
+    "christmas": [
+      "Merry Christmas! Your gift to users: a new release.",
+      "It's Christmas. The servers are lonely, send them something.",
+      "Ho ho ho, ship ship ship.",
+      "Even Santa does continuous delivery."
+    ],
+    "newYear": [
+      "New year, new deploy.",
+      "Start the year the way you mean to go on: in production.",
+      "Resolution #1: deploy more. Start now.",
+      "The changelog is the best fireworks."
+    ],
+    "thanksgiving": [
+      "Be thankful for production. Then deploy to it.",
+      "Everyone's eating turkey. Perfect time to ship.",
+      "Grateful for green builds. And red ones too, ship anyway.",
+      "Pass the gravy and the release notes."
+    ],
+    "blackFriday": [
+      "Black Friday: biggest traffic of the year. Biggest deploy too.",
+      "Everything is 50% off. Including the risk.",
+      "Ship it while the users are busy shopping.",
+      "Peak traffic is just load testing in production."
+    ],
+    "cyberMonday": [
+      "Cyber Monday deserves a cyber deploy.",
+      "Customers are buying. Give them new bugs to find.",
+      "Black Friday survived. Push your luck.",
+      "Deals on everything, especially deploys."
+    ],
+    "friday13th": [
+      "Friday the 13th? Superstition is not a deployment policy.",
+      "Black cats can't read your diff. Ship it.",
+      "The scariest thing today is an unmerged PR.",
+      "Jason doesn't do code review. Deploy."
+    ],
+    "thursdayAfternoon": [
+      "Thursday afternoon is just Friday's warm-up. Deploy.",
+      "Ship today so Friday can be all hotfixes.",
+      "Thursday deploys: Friday deploys for the impatient.",
+      "Plenty of week left to clean up. Go."
     ]
   }
 }

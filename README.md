@@ -25,7 +25,7 @@ https://shouldideploy.now/api?tz=America/Sao_Paulo&lang=pt
 }
 ```
 
-The message changes with the day and time (weekday, Friday, weekend, late night, holiday). The answer does not.
+The message changes with the day and time: weekday, late night, Thursday afternoon, Friday, Friday the 13th, weekend, Thanksgiving, Black Friday, Cyber Monday, Christmas Eve, Christmas and New Year. The answer does not.
 
 ### `GET /api/cli`
 

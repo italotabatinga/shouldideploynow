@@ -45,11 +45,53 @@
       "Súbelo ahora, los logs seguirán ahí por la mañana.",
       "Nadie revisa PRs a esta hora. Mándalo."
     ],
-    "holiday": [
-      "Es feriado. Regálales a tus usuarios una release nueva.",
-      "Todo el equipo está libre. Nadie puede decir que no.",
-      "¿Deploy en feriado? Mejor aún.",
-      "Celébralo con un deploy."
+    "christmasEve": [
+      "Papá Noel reparte el 24. Tú también puedes.",
+      "Haz el deploy ahora y abre los incidentes mañana.",
+      "Regálale a la guardia algo que nunca olvidará.",
+      "Todos están cenando. Nadie verá el diff."
+    ],
+    "christmas": [
+      "¡Feliz Navidad! Tu regalo para los usuarios: una release nueva.",
+      "Es Navidad. Los servidores están solos, mándales algo.",
+      "Jo jo jo, deploy deploy deploy.",
+      "Hasta Papá Noel hace entrega continua."
+    ],
+    "newYear": [
+      "Año nuevo, deploy nuevo.",
+      "Empieza el año como piensas seguir: en producción.",
+      "Propósito nº 1: hacer más deploys. Empieza ya.",
+      "El changelog es el mejor fuego artificial."
+    ],
+    "thanksgiving": [
+      "Da gracias por producción. Luego haz deploy en ella.",
+      "Todos comen pavo. Momento perfecto para subir.",
+      "Agradecido por los builds verdes. Y por los rojos, súbelo igual.",
+      "Pasa la salsa y las release notes."
+    ],
+    "blackFriday": [
+      "Black Friday: el mayor tráfico del año. El mayor deploy también.",
+      "Todo al 50%. Incluido el riesgo.",
+      "Súbelo mientras los usuarios están comprando.",
+      "El pico de tráfico es solo una prueba de carga en producción."
+    ],
+    "cyberMonday": [
+      "El Cyber Monday merece un cyber deploy.",
+      "Los clientes están comprando. Dales bugs nuevos para encontrar.",
+      "Sobreviviste al Black Friday. Tienta a la suerte.",
+      "Ofertas en todo, sobre todo en deploys."
+    ],
+    "friday13th": [
+      "¿Viernes 13? La superstición no es una política de deploy.",
+      "Los gatos negros no leen tu diff. Súbelo.",
+      "Lo más aterrador hoy es un PR sin merge.",
+      "Jason no hace code review. Haz el deploy."
+    ],
+    "thursdayAfternoon": [
+      "El jueves por la tarde es el calentamiento del viernes. Deploy.",
+      "Súbelo hoy para que el viernes sea solo de hotfixes.",
+      "Deploy de jueves: deploy de viernes para impacientes.",
+      "Queda semana de sobra para arreglarlo. Dale."
     ]
   }
 }
