@@ -3,7 +3,7 @@ import { locales, pick, type Context, type Lang } from "./messages";
 
 const ORIGIN = "https://shouldideploy.now";
 
-export function renderPage({ lang, context, timezone, mode }: { lang: Lang; context: Context; timezone: string; mode: "home" | "no" }) {
+export function renderPage({ lang, context, timezone, mode, chosen }: { lang: Lang; context: Context; timezone: string; mode: "home" | "no"; chosen: string }) {
   const { ui, messages } = locales[lang];
   const pool = messages[context];
   const message = pick(pool);
@@ -12,6 +12,7 @@ export function renderPage({ lang, context, timezone, mode }: { lang: Lang; cont
   const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
   const query = `?tz=${encodeURIComponent(timezone)}&amp;lang=${lang}`;
+  const pageQuery = chosen && `?${esc(chosen)}`;
   const langOptions = (Object.keys(locales) as Lang[])
     .map((l) => `<option value="${l}"${l === lang ? " selected" : ""}>${l.toUpperCase()}</option>`)
     .join("");
@@ -95,7 +96,7 @@ ${mode === "home"
   ? `  <h1>${esc(ui.title)}</h1>
   <p id="message">${esc(message)}</p>
   <button id="reload" type="button">${esc(ui.hit)}<span class="space">${esc(ui.space)}</span>${esc(ui.orClick)}</button>`
-  : `  <h1><a href="/${query}">${esc(ui.title)}</a></h1>
+  : `  <h1><a href="/${pageQuery}">${esc(ui.title)}</a></h1>
   <p class="taunt" id="taunt" aria-live="polite"></p>
   <div class="buttons">
     <button id="yes" type="button"><span>${esc(ui.yes)}</span></button>
@@ -111,7 +112,7 @@ ${mode === "home"
     <li>${esc(ui.language)} <select id="lang" aria-label="${esc(ui.language)}">${langOptions}</select></li>
   </ul>
   <ul>
-    ${mode === "home" ? `<li><a href="/no${query}">${esc(ui.tryNo)}</a></li>` : ""}
+    ${mode === "home" ? `<li><a href="/no${pageQuery}">${esc(ui.tryNo)}</a></li>` : ""}
     <li><a href="/api${query}">API</a></li>
     <li><a href="/api/badge${query}">Badge</a></li>
   </ul>

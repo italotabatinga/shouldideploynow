@@ -131,7 +131,11 @@ describe("/", () => {
 
   it("serves the say-no game at /no, linked from the home footer, even to curl", async () => {
     const home = await (await get("/?lang=pt&tz=UTC")).text();
-    expect(home).toContain('<a href="/no?tz=UTC&amp;lang=pt">Tentar dizer não</a>');
+    expect(home).toContain('<a href="/no?lang=pt&amp;tz=UTC">Tentar dizer não</a>');
+    expect(home).toContain('<a href="/api?tz=UTC&amp;lang=pt">API</a>');
+    const detected = await (await get("/", { "accept-language": "pt-BR" })).text();
+    expect(detected).toContain('<a href="/no">Tentar dizer não</a>');
+    expect(detected).toContain('<a href="/api?tz=UTC&amp;lang=pt">API</a>');
     const game = await get("/no?lang=pt", { "user-agent": "curl/8.5.0" });
     expect(game.headers.get("content-type")).toContain("text/html");
     expect(await game.text()).toContain('<button id="no" type="button"><span>Não</span></button>');

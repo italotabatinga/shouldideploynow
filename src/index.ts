@@ -53,7 +53,9 @@ export default {
             headers: { "content-type": "text/plain; charset=utf-8" },
           });
         }
-        return new Response(renderPage({ lang, context: result.context, timezone: result.timezone, mode: url.pathname === "/no" ? "no" : "home" }), {
+        // Page links carry only the tz/lang the visitor picked; without them the server detects the same values again.
+        const chosen = new URLSearchParams([...url.searchParams].filter(([key]) => key === "tz" || key === "lang")).toString();
+        return new Response(renderPage({ lang, context: result.context, timezone: result.timezone, mode: url.pathname === "/no" ? "no" : "home", chosen }), {
           headers: { "content-type": "text/html; charset=utf-8" },
         });
       }
