@@ -1,0 +1,14 @@
+services:
+  web:
+    command: npx wrangler dev --ip 0.0.0.0 --port "$PORT"
+    health: /api
+    portal: true
+    portals:
+      - url: /
+        title: Site
+      - url: /api?tz=America/Sao_Paulo&lang=pt
+        title: API
+      - url: /api/cli?lang=es
+        title: CLI
+      - url: /api/badge?lang=zh&style=for-the-badge
+        title: Badge
