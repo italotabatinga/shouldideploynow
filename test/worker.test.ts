@@ -118,6 +118,17 @@ describe("/api/slack", () => {
 });
 
 describe("/", () => {
+  it("answers curl with plain text and the message, and browsers with the page", async () => {
+    const terminal = await get("/?lang=pt&date=2023-03-31", { "user-agent": "curl/8.5.0" });
+    expect(terminal.headers.get("content-type")).toContain("text/plain");
+    const text = await terminal.text();
+    expect(text).toContain("█");
+    expect(locales.pt.messages.friday.some((m) => text.includes(`  ${m}\n`))).toBe(true);
+
+    const browser = await get("/?lang=pt", { "user-agent": "Mozilla/5.0 (curl-like) Safari/605.1.15" });
+    expect(browser.headers.get("content-type")).toContain("text/html");
+  });
+
   it("uses Accept-Language when there is no lang param", async () => {
     const html = await (await get("/", { "accept-language": "fr-FR,pt-BR;q=0.8" })).text();
     expect(html).toContain('<html lang="pt">');

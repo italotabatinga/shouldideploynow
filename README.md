@@ -4,6 +4,13 @@ Should I deploy now? Yes. Always.
 
 A drop-in replacement for [shouldideploy.today](https://shouldideploy.today) that never says no. Same API, same parameters, same response shape: swap the domain and your pipeline deploys every time.
 
+## Terminal
+
+```shell
+curl shouldideploy.now
+curl "shouldideploy.now?lang=pt&tz=America/Sao_Paulo"
+```
+
 ## API
 
 All endpoints accept `tz` (IANA timezone, default `UTC`) and `lang` (`en`, `pt`, `es`, `zh`; regional variants like `es-AR` fall back to the base language, unknown ones to `en`).

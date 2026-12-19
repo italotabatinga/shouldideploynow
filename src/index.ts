@@ -1,6 +1,7 @@
 import { getContext, isValidTimeZone, locales, pick, resolveLang, type Lang } from "./messages";
 import { renderBadge } from "./badge";
 import { renderPage } from "./page";
+import { isTerminal, renderTerminal } from "./terminal";
 
 const ORIGIN = "https://shouldideploy.now";
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#16a34a"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -44,6 +45,13 @@ export default {
         const cfTz = (request as { cf?: { timezone?: string } }).cf?.timezone;
         const result = evaluate(url, cfTz && isValidTimeZone(cfTz) ? cfTz : "UTC");
         if (typeof result === "string") return new Response(result, { status: 400 });
+        if (isTerminal(request)) {
+          const { ui, messages } = locales[lang];
+          const message = pick(messages[result.context]);
+          return new Response(renderTerminal({ answer: ui.answer, message, title: ui.title, timezone: result.timezone }), {
+            headers: { "content-type": "text/plain; charset=utf-8" },
+          });
+        }
         return new Response(renderPage({ lang, context: result.context, timezone: result.timezone }), {
           headers: { "content-type": "text/html; charset=utf-8" },
         });
