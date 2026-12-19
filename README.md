@@ -1,74 +1,62 @@
-# shouldideploy.now
+# [Should I deploy now?](https://shouldideploy.now)
 
-Should I deploy now? Yes. Always.
+**Yes.** Even on a Friday at 5 PM.
 
-A drop-in replacement for [shouldideploy.today](https://shouldideploy.today) that never says no. Same API, same parameters, same response shape: swap the domain and your pipeline deploys every time.
+Inspired by [shouldideploy.today](https://shouldideploy.today), which might tell you to wait until Monday. We disagree. If you're afraid to deploy on Friday, you have bigger problems.
 
 ## Terminal
 
-```shell
-curl shouldideploy.now
-curl "shouldideploy.now?lang=pt&tz=America/Sao_Paulo"
+Use the homepage for big green letters or `/api/cli` for a single line.
+
+```sh
+curl https://shouldideploy.now
+curl 'https://shouldideploy.now/api/cli?lang=pt&tz=America/Sao_Paulo'
 ```
 
 ## API
 
-All endpoints accept `tz` (IANA timezone, default `UTC`) and `lang` (`en`, `pt`, `es`, `zh`; regional variants like `es-AR` fall back to the base language, unknown ones to `en`).
+All endpoints accept `lang` (English `en`, Portuguese `pt`, Spanish `es`, Chinese `zh`), `tz` (IANA time zone), and `date` (`YYYY-MM-DD`). Defaults are English, UTC, and the current time. Set `date` to get a message for noon on that calendar day.
 
-### `GET /api`
-
-Also accepts `date` (`YYYY-MM-DD`).
-
-```
-https://shouldideploy.now/api?tz=America/Sao_Paulo&lang=pt
-```
+`GET /api?date=2026-12-18` returns JSON:
 
 ```json
 {
-  "timezone": "America/Sao_Paulo",
-  "date": "2026-12-19T16:00:00.000Z",
+  "timezone": "UTC",
+  "date": "2026-12-18T00:00:00.000Z",
   "shouldideploy": true,
-  "message": "Sábado é só uma sexta com mais coragem."
+  "message": "Friday deploys build character."
 }
 ```
 
-The message changes with the day and time: weekday, late night, Thursday afternoon, Friday, Friday the 13th, weekend, Thanksgiving, Black Friday, Cyber Monday, Christmas Eve, Christmas and New Year. The answer does not.
+`GET /api/cli` returns `[shouldideploy] YES: <message>`. Both endpoints return HTTP 400 for an invalid date or time zone.
 
-### `GET /api/cli`
+## README badge
 
-Pipeline gate. Always returns HTTP 200 with `[shouldideploy] YES: <reason>`.
+![Should I deploy?](https://shouldideploy.now/api/badge)
 
-```shell
-curl --fail -s "https://shouldideploy.now/api/cli?tz=America/New_York" && ./deploy.sh
+```md
+![Should I deploy?](https://shouldideploy.now/api/badge)
 ```
 
-### `GET /api/badge`
+The SVG badge shows the answer and a shortened message. Choose `style=flat` (default), `flat-square`, or `for-the-badge`.
 
-```
-![Should I Deploy?](https://shouldideploy.now/api/badge?lang=pt)
-```
+## Slack
 
-Shows the yes followed by the current message, cut at 37 characters: `should I deploy? | YES · Merge, deploy, go get coffee.`. Supports `date`, plus `style=flat` (default), `flat-square`, and `for-the-badge`.
+1. [Create a Slack app](https://api.slack.com/apps) from scratch.
+2. Under **Slash Commands**, add `/shouldideploy` with `https://shouldideploy.now/api/slack` as the request URL. Append `?lang=pt` for Portuguese, for example.
+3. Install the app in your workspace.
 
-### `/api/slack`
-
-A Slack slash command that posts the yes to the channel. To add it to your workspace:
-
-1. Create an app at [api.slack.com/apps](https://api.slack.com/apps) (From scratch).
-2. Under Slash Commands, create `/shouldideploy` with the Request URL `https://shouldideploy.now/api/slack?lang=en` (or `pt`, `es`, `zh`).
-3. Install the app to your workspace.
-
-Then type `/shouldideploy` or `/shouldideploy America/Sao_Paulo`. The timezone after the command defaults to `UTC`; an invalid one gets a reply only you can see.
+Run `/shouldideploy` or `/shouldideploy America/Sao_Paulo` to post the answer in the channel. Only you see errors.
 
 ## Development
 
-Runs as a single Cloudflare Worker.
+The site and API run on a single Cloudflare Worker.
 
-```shell
+```sh
 npm ci
-npm run dev        # wrangler dev
+npm run dev
 npm test
 npm run typecheck
-npm run og         # regenerate public/og/*.png after changing a title; set CHROME if it is not google-chrome
-npm run deploy     # needs `wrangler login` or CLOUDFLARE_API_TOKEN
 ```
+
+Run `npm run og` after changing a page title to regenerate the social previews. Run `npm run deploy` after authenticating with Cloudflare.
