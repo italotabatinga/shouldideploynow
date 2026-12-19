@@ -52,5 +52,6 @@ npm ci
 npm run dev        # wrangler dev
 npm test
 npm run typecheck
+npm run og         # regenerate public/og/*.png after changing a title; set CHROME if it is not google-chrome
 npm run deploy     # needs `wrangler login` or CLOUDFLARE_API_TOKEN
 ```

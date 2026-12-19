@@ -25,7 +25,11 @@ export function renderPage({ lang, context, timezone }: { lang: Lang; context: C
 <meta property="og:title" content="${esc(`${ui.title} ${ui.answer}`)}">
 <meta property="og:description" content="${esc(message)}">
 <meta property="og:url" content="${ORIGIN}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${ORIGIN}/og/${lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(`${ui.title} ${ui.answer}.`)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16a34a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
