@@ -43,6 +43,16 @@ curl --fail -s "https://shouldideploy.now/api/cli?tz=America/New_York" && ./depl
 
 Shows the yes followed by the current message, cut at 37 characters: `should I deploy? | YES · Merge, deploy, go get coffee.`. Supports `date`, plus `style=flat` (default), `flat-square`, and `for-the-badge`.
 
+### `/api/slack`
+
+A Slack slash command that posts the yes to the channel. To add it to your workspace:
+
+1. Create an app at [api.slack.com/apps](https://api.slack.com/apps) (From scratch).
+2. Under Slash Commands, create `/shouldideploy` with the Request URL `https://shouldideploy.now/api/slack?lang=en` (or `pt`, `es`, `zh`).
+3. Install the app to your workspace.
+
+Then type `/shouldideploy` or `/shouldideploy America/Sao_Paulo`. The timezone after the command defaults to `UTC`; an invalid one gets a reply only you can see.
+
 ## Development
 
 Runs as a single Cloudflare Worker.

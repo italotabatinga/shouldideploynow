@@ -91,6 +91,32 @@ describe("/api/badge", () => {
   });
 });
 
+describe("/api/slack", () => {
+  const command = (text: string, query = "") =>
+    worker.fetch(
+      new Request(`https://shouldideploy.now/api/slack${query}`, {
+        method: "POST",
+        body: new URLSearchParams({ command: "/shouldideploy", text }),
+      }),
+    );
+
+  it("posts a yes to the channel, judged in the timezone typed after the command", async () => {
+    const res = await command("America/Sao_Paulo", "?tz=UTC&lang=pt&date=2023-03-31");
+    const body = await res.json<{ response_type: string; attachments: { text: string; footer: string }[] }>();
+    expect(body.response_type).toBe("in_channel");
+    const [attachment] = body.attachments;
+    expect(attachment.footer).toBe("Devo fazer deploy agora? | America/Sao_Paulo");
+    expect(attachment.text.startsWith("*SIM.* ")).toBe(true);
+    expect(locales.pt.messages.friday).toContain(attachment.text.slice("*SIM.* ".length));
+  });
+
+  it("answers an invalid timezone only to the user, with status 200 so Slack shows it", async () => {
+    const res = await command("Mars/Olympus");
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ response_type: "ephemeral", text: "Invalid timezone: Mars/Olympus" });
+  });
+});
+
 describe("/", () => {
   it("uses Accept-Language when there is no lang param", async () => {
     const html = await (await get("/", { "accept-language": "fr-FR,pt-BR;q=0.8" })).text();

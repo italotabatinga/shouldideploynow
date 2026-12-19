@@ -2,6 +2,7 @@ import { getContext, isValidTimeZone, locales, pick, resolveLang, type Lang } fr
 import { renderBadge } from "./badge";
 import { renderPage } from "./page";
 
+const ORIGIN = "https://shouldideploy.now";
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#16a34a"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 function evaluate(url: URL, defaultTz: string) {
@@ -79,6 +80,29 @@ export default {
         const reason = message.length > 37 ? `${message.slice(0, 37).join("").trimEnd()}…` : message.join("");
         return new Response(renderBadge(badgeLabel, `${answer} · ${reason}`, url.searchParams.get("style")), {
           headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "no-store" },
+        });
+      }
+
+      case "/api/slack": {
+        // Slack slash commands POST a form whose `text` is whatever follows the command: here, a timezone.
+        const text = request.method === "POST" ? (await request.formData().catch(() => null))?.get("text") : null;
+        const slackUrl = new URL(url);
+        if (typeof text === "string" && text.trim()) slackUrl.searchParams.set("tz", text.trim());
+        const result = evaluate(slackUrl, "UTC");
+        // Slack shows only 200 responses to the user, so errors stay 200 and visible only to them.
+        if (typeof result === "string") return Response.json({ response_type: "ephemeral", text: result });
+        const ui = locales[apiLang].ui;
+        return Response.json({
+          response_type: "in_channel",
+          attachments: [
+            {
+              text: `*${ui.answer}.* ${pick(locales[apiLang].messages[result.context])}`,
+              color: "#16a34a",
+              thumb_url: `${ORIGIN}/og/${apiLang}.png`,
+              footer_icon: `${ORIGIN}/icon.png`,
+              footer: `${ui.title} | ${result.timezone}`,
+            },
+          ],
         });
       }
 
