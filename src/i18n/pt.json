@@ -2,9 +2,17 @@
   "ui": {
     "title": "Devo fazer deploy agora?",
     "answer": "SIM",
-    "another": "Quero outro sim",
     "badgeLabel": "devo fazer deploy?",
-    "apiHint": "Use no seu CI"
+    "hit": "Pressione",
+    "space": "Espaço",
+    "orClick": "ou Clique",
+    "share": "Compartilhar:",
+    "source": "Código:",
+    "timezone": "Fuso:",
+    "theme": "Tema:",
+    "language": "Idioma:",
+    "light": "Claro",
+    "dark": "Escuro"
   },
   "messages": {
     "weekday": [

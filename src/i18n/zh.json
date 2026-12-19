@@ -2,9 +2,17 @@
   "ui": {
     "title": "现在可以部署吗？",
     "answer": "可以",
-    "another": "再给我一个理由",
     "badgeLabel": "可以部署吗？",
-    "apiHint": "在你的 CI 中使用"
+    "hit": "按下",
+    "space": "空格键",
+    "orClick": "或点击",
+    "share": "分享：",
+    "source": "源码：",
+    "timezone": "时区：",
+    "theme": "主题：",
+    "language": "语言：",
+    "light": "浅色",
+    "dark": "深色"
   },
   "messages": {
     "weekday": [

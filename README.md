@@ -41,7 +41,7 @@ curl --fail -s "https://shouldideploy.now/api/cli?tz=America/New_York" && ./depl
 ![Should I Deploy?](https://shouldideploy.now/api/badge?lang=pt)
 ```
 
-Supports `style=flat` (default), `flat-square`, and `for-the-badge`.
+Shows the yes followed by the current message, cut at 37 characters: `should I deploy? | YES · Merge, deploy, go get coffee.`. Supports `date`, plus `style=flat` (default), `flat-square`, and `for-the-badge`.
 
 ## Development
 

@@ -63,10 +63,15 @@ describe("/api/cli", () => {
 });
 
 describe("/api/badge", () => {
-  it("renders a localized SVG badge", async () => {
-    const res = await get("/api/badge?lang=zh&style=for-the-badge");
-    expect(res.headers.get("content-type")).toContain("image/svg+xml");
-    expect(await res.text()).toContain(">可以</text>");
+  it("renders the localized yes followed by a truncated message from the date's context", async () => {
+    for (let i = 0; i < 20; i++) {
+      const res = await get("/api/badge?lang=en&date=2023-03-31");
+      expect(res.headers.get("content-type")).toContain("image/svg+xml");
+      const reason = (await res.text()).match(/>YES · (.+?)<\/text>/)![1].replaceAll("&#39;", "'").replaceAll("&amp;", "&");
+      expect([...reason].length).toBeLessThanOrEqual(38);
+      const prefix = reason.replace(/…$/, "");
+      expect(locales.en.messages.friday.some((m) => m.startsWith(prefix) && (m === reason || reason.endsWith("…")))).toBe(true);
+    }
   });
 });
 
@@ -74,6 +79,6 @@ describe("/", () => {
   it("uses Accept-Language when there is no lang param", async () => {
     const html = await (await get("/", { "accept-language": "fr-FR,pt-BR;q=0.8" })).text();
     expect(html).toContain('<html lang="pt">');
-    expect(html).toContain(">SIM</div>");
+    expect(html).toContain("<h1>Devo fazer deploy agora?</h1>");
   });
 });

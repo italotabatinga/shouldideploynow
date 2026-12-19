@@ -2,9 +2,17 @@
   "ui": {
     "title": "¿Debo hacer deploy ahora?",
     "answer": "SÍ",
-    "another": "Dame otro sí",
     "badgeLabel": "¿debo hacer deploy?",
-    "apiHint": "Úsalo en tu CI"
+    "hit": "Presiona",
+    "space": "Espacio",
+    "orClick": "o Haz Click",
+    "share": "Compartir:",
+    "source": "Código:",
+    "timezone": "Zona horaria:",
+    "theme": "Tema:",
+    "language": "Idioma:",
+    "light": "Claro",
+    "dark": "Oscuro"
   },
   "messages": {
     "weekday": [

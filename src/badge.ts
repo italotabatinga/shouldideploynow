@@ -3,23 +3,24 @@ import { escapeXml } from "./escape";
 const GREEN = "#16a34a";
 const GRAY = "#555";
 
-function textWidth(text: string, fontSize: number, latinRatio: number) {
+function textWidth(text: string, fontSize: number, bold: boolean) {
   let width = 0;
-  for (const char of text) width += char.codePointAt(0)! > 0x2e80 ? fontSize : fontSize * latinRatio;
+  for (const char of text) {
+    if (char.codePointAt(0)! > 0x2e80) width += fontSize;
+    else if (/[A-Z]/.test(char)) width += fontSize * (bold ? 0.78 : 0.7);
+    else width += fontSize * (bold ? 0.64 : 0.58);
+  }
   return Math.ceil(width);
 }
 
 export function renderBadge(label: string, value: string, style: string | null) {
   const big = style === "for-the-badge";
-  if (big) {
-    label = label.toUpperCase();
-    value = value.toUpperCase();
-  }
+  if (big) label = label.toUpperCase();
   const fontSize = big ? 10 : 11;
   const height = big ? 28 : 20;
   const padding = big ? 12 : 6;
   const spacing = big ? 1.2 : 0;
-  const width = (text: string) => textWidth(text, fontSize, big ? 0.75 : 0.62) + [...text].length * spacing + padding * 2;
+  const width = (text: string) => textWidth(text, fontSize, big) + [...text].length * spacing + padding * 2;
   const labelWidth = width(label);
   const valueWidth = width(value);
   const total = labelWidth + valueWidth;

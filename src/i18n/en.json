@@ -2,9 +2,17 @@
   "ui": {
     "title": "Should I deploy now?",
     "answer": "YES",
-    "another": "Give me another yes",
     "badgeLabel": "should I deploy?",
-    "apiHint": "Use it in your CI"
+    "hit": "Hit",
+    "space": "Space",
+    "orClick": "or Click",
+    "share": "Share:",
+    "source": "Source:",
+    "timezone": "Timezone:",
+    "theme": "Theme:",
+    "language": "Language:",
+    "light": "Light",
+    "dark": "Dark"
   },
   "messages": {
     "weekday": [

@@ -43,7 +43,7 @@ export default {
         const cfTz = (request as { cf?: { timezone?: string } }).cf?.timezone;
         const result = evaluate(url, cfTz && isValidTimeZone(cfTz) ? cfTz : "UTC");
         if (typeof result === "string") return new Response(result, { status: 400 });
-        return new Response(renderPage({ url, lang, context: result.context, timezone: result.timezone }), {
+        return new Response(renderPage({ lang, context: result.context, timezone: result.timezone }), {
           headers: { "content-type": "text/html; charset=utf-8" },
         });
       }
@@ -72,10 +72,13 @@ export default {
       }
 
       case "/api/badge": {
-        // The answer is always yes, so `tz` is accepted for compatibility but never changes the badge.
+        const result = evaluate(url, "UTC");
+        if (typeof result === "string") return badRequest(result);
         const { badgeLabel, answer } = locales[apiLang].ui;
-        return new Response(renderBadge(badgeLabel, answer, url.searchParams.get("style")), {
-          headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=300" },
+        const message = [...pick(locales[apiLang].messages[result.context])];
+        const reason = message.length > 37 ? `${message.slice(0, 37).join("").trimEnd()}…` : message.join("");
+        return new Response(renderBadge(badgeLabel, `${answer} · ${reason}`, url.searchParams.get("style")), {
+          headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "no-store" },
         });
       }
 
