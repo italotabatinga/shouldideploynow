@@ -1,8 +1,8 @@
-# [Should I deploy now?](https://shouldideploy.now)
+# shouldideploy.now
 
 **Yes.** Even on a Friday at 5 PM.
 
-Inspired by [shouldideploy.today](https://shouldideploy.today), which might tell you to wait until Monday. We disagree. If you're afraid to deploy on Friday, you have bigger problems.
+Some people might tell you to wait until Monday. I disagree. If you're afraid to deploy on Friday, you have bigger problems.
 
 ## Terminal
 
@@ -60,3 +60,7 @@ npm run typecheck
 ```
 
 Run `npm run og` after changing a page title to regenerate the social previews. Run `npm run deploy` after authenticating with Cloudflare.
+
+## Ack
+
+Inspired by [shouldideploy.today](https://shouldideploy.today), thanks!
